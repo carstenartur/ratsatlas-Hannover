@@ -6,7 +6,14 @@ Dieses Repository begann als Fork von
 [daimpad/ratsatlas](https://github.com/daimpad/ratsatlas) am Stand
 3b175bb7cb13e8830eb66bf1b64b96153fe16340.
 
-Aus diesem Stand stammen die Gestaltungsgrundlagen, das Textseitenlayout, die
+Am 12. Dezember 2026 wurde die Portalbasis bis
+[`2c7fad3596b142dfd9f19a91fc5dd76bd2c36b32`](https://github.com/daimpad/ratsatlas/commit/2c7fad3596b142dfd9f19a91fc5dd76bd2c36b32)
+abgeglichen. Aktualisiert wurden Portalwerkzeuge, Städteliste, Vorschauen,
+Prüfabbildungen und ein ergänzender Gestaltungswert. Die Hannover-Anwendung,
+Betreiberangaben und Datenverarbeitung behalten ihre örtlichen Anpassungen.
+[Übernommene Dateien und Konfliktauflösung](docs/UPSTREAM.md#portalbasis-abgeglichen--12-dezember-2026)
+
+Aus dem ursprünglichen Forkstand stammen die Gestaltungsgrundlagen, das Textseitenlayout, die
 Schriftintegration und die vorhandenen Ratsatlas-Symbole. Die Anwendung bindet
 zusätzlich Komponenten aus Ratsatlas Bonn von **Damian Paderta** ein. Grundlage
 ist der Commit `f8850008e81825ae79be49ca7f3441b928a1858b`.

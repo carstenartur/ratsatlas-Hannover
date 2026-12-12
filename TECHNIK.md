@@ -33,11 +33,14 @@ keinen Anwendungsserver, keine Datenbank im Betrieb und keinen API-Schlüssel.
 | `tests/`, `scripts/browser_smoke.mjs` | JavaScript- und Python-Tests und Browserprüfung |
 | `.github/workflows/veroeffentlichen.yml` | Gemeinsamer Prüf- und Pages-Workflow |
 
-Die früheren Portaldateien staedte.json, scripts/kacheln.py, scripts/sitemap.py,
-scripts/indexnow.py und deploy/ sind historische Bestandteile des Forks. Sie
+Die Portaldateien staedte.json, scripts/kacheln.py, scripts/kennzahlen.py,
+scripts/sitemap.py, scripts/indexnow.py, scripts/og_bild.py,
+scripts/og-bild.html und deploy/ gehören zur übernommenen Portalbasis. Sie
 gehören nicht zum Build oder Deployment dieser Stadtanwendung. Insbesondere
-darf der alte Sitemap-Generator nicht über die Hannover-Sitemap laufen. Der
-aktive Workflow ruft keinen dieser früheren Portal- oder Plesk-Schritte auf.
+darf der Portal-Sitemap-Generator nicht über die Hannover-Sitemap laufen;
+das Kennzahlenskript erwartet Portalmarkierungen und Daten anderer Städte.
+Der aktive Workflow ruft keinen dieser Portal- oder Plesk-Schritte auf.
+[Abgleich und Konfliktauflösung der Portalbasis](docs/UPSTREAM.md#portalbasis-abgeglichen--12-dezember-2026)
 
 ## Quellpaket und Import
 

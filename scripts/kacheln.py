@@ -49,6 +49,8 @@ def laden():
         fehlend = [f for f in PFLICHT if not s.get(f)]
         if fehlend:
             sys.exit(f"staedte.json: Eintrag {s.get('id', '?')} ohne {', '.join(fehlend)}")
+        if s.get("kachel") not in (None, "halb"):
+            sys.exit(f"staedte.json: {s['id']}: kachel „{s['kachel']}“ unbekannt (erlaubt: halb)")
         if s["status"] not in STATUS:
             sys.exit(f"staedte.json: {s['id']}: Status „{s['status']}“ unbekannt (erlaubt: {', '.join(STATUS)})")
         if not s["url"].startswith("https://"):
@@ -133,6 +135,33 @@ def aufbau(s, einzug):
     return "\n".join(einzug + z for z in zeilen)
 
 
+def kachel_halb(s, einzug):
+    """Stadt „online“ mit kachel „halb“: kleinere Kachel neben weiteren Städten (ab Tablet halbe Breite) mit
+    Bildschirmfoto, Angaben wie die große Kachel (Status „Online“) und Knopf, der die ganze Kachel abdeckt."""
+    e = html.escape
+    status_text, status_klasse = STATUS[s["status"]]
+    kopf = (f'<img src="{e(s["bild"])}" width="1200" height="630" alt="">' if s.get("bild")
+            else '<img class="kachel-symbol" src="favicon.svg" width="56" height="56" alt="">')
+    zeilen = [
+        '<li class="kachel kachel-aufbau glass kachel-link">',
+        f'  <div class="kachel-kopf">{kopf}</div>',
+        '  <div class="kachel-inhalt">',
+        f'    <h3>{e(s["titel"])}</h3>',
+        f'    <p class="kachel-text">{e(s["beschreibung"])}</p>',
+        *themen_html(s),
+        '    <dl class="kachel-angaben">',
+        f'      <dt>Adresse</dt><dd>{e(s["adresse"])}</dd>',
+        f'      <dt>Datenquelle</dt><dd>{e(s["quelle"])}</dd>',
+        f'      <dt>Status</dt><dd><span class="status {status_klasse}">{status_text}</span></dd>',
+        '    </dl>',
+        f'    <p class="kachel-aktion"><a class="knopf kachel-knopf" href="{e(s["url"])}"{NEUER_TAB}>{e(s["titel"])} öffnen'
+        '<span class="knopf-pfeil" aria-hidden="true">→</span></a></p>',
+        '  </div>',
+        '</li>',
+    ]
+    return "\n".join(einzug + z for z in zeilen)
+
+
 def aufbau_online(s, einzug):
     """Stadt „im Aufbau“: erreichbar, der Datenbestand wächst noch. Kleinere Kachel wie „in Vorbereitung“, aber mit
     Bildschirmfoto, Chip „Bestand im Aufbau“ und Knopf (einziger Link, deckt die Kachel ab)."""
@@ -159,8 +188,8 @@ def aufbau_online(s, einzug):
 
 
 def kacheln_html(staedte, einzug):
-    online = [s for s in staedte if s["status"] == "online"]
-    spaeter = [s for s in staedte if s["status"] != "online"]
+    online = [s for s in staedte if s["status"] == "online" and s.get("kachel") != "halb"]
+    spaeter = [s for s in staedte if s["status"] != "online" or s.get("kachel") == "halb"]
     teile = []
     if online:
         teile.append(einzug + '<ul class="kacheln">')
@@ -168,7 +197,8 @@ def kacheln_html(staedte, einzug):
         teile.append(einzug + "</ul>")
     if spaeter:
         teile.append(einzug + '<ul class="kacheln kacheln-aufbau">')
-        teile += [(aufbau_online if s["status"] == "im Aufbau" else aufbau)(s, einzug + "  ") for s in spaeter]
+        art = {"online": kachel_halb, "im Aufbau": aufbau_online}
+        teile += [art.get(s["status"], aufbau)(s, einzug + "  ") for s in spaeter]
         teile.append(einzug + "</ul>")
     return "\n".join(teile)
 

@@ -14,6 +14,60 @@ und stehen unter der **MIT-Lizenz**. Der Lizenztext im Bonner Quellstand ist
 bytegleich mit dem Lizenztext dieses Forks. [Bonner Lizenz](https://github.com/daimpad/ratsatlas-bonn/blob/f8850008e81825ae79be49ca7f3441b928a1858b/LICENSE) ·
 [MIT-Lizenz im Fork](../LICENSE) · [Herkunft und Lizenzen](../NOTICE.md)
 
+## Portalbasis abgeglichen — 12. Dezember 2026
+
+Die Portalbasis `daimpad/ratsatlas` ist bis zum Commit
+[`2c7fad3596b142dfd9f19a91fc5dd76bd2c36b32`](https://github.com/daimpad/ratsatlas/commit/2c7fad3596b142dfd9f19a91fc5dd76bd2c36b32)
+mit einem Merge in die Hannover-Historie übernommen. Seit dem ursprünglichen
+Forkpunkt sind das zehn Commits: fünf Änderungen und deren fünf PR-Merges
+(#23 bis #27). Der Merge erhält die fünf veröffentlichten Hannover-Commits
+bis `437733d455bdfede122b93aa0c89accd3704dd80` als Vorfahren; ein Rebase oder
+Force-Push des gemeinsamen `main` ist dafür nicht erforderlich.
+
+Die Portalbasis und die Bonner Kartenanwendung sind getrennte Quellen. Dieser
+Abgleich aktualisiert die Portalbasis; der oben dokumentierte Bonner Quellstand
+der Kartenkomponenten bleibt unverändert.
+
+| Bereich | Auflösung des Abgleichs |
+|---|---|
+| `staedte.json`, `scripts/kacheln.py`, `scripts/kennzahlen.py` | Neue Portal-Städtestände, Themenseiten, halbe Online-Kacheln und das Kennzahlenskript übernommen. Diese Werkzeuge gehören nicht zum Hannover-Build. |
+| `site/tokens.css` | Zusätzlichen Farbwert `--text-lead` übernommen. Bestehende Werte bleiben erhalten. |
+| Portal-Vorschauen, `site/og-image.png`, `scripts/og-bild.html`, `docs/startseite.webp`, `pruefung/` und `pruefung.tsv` | Aktualisierte Portalabbildungen und Prüfnachweise übernommen. Sie dokumentieren die Portalbasis und keinen Hannover-Prüflauf. Das Portal-Vorschaubild wird von der Hannover-Startseite nicht eingebunden. |
+| `site/index.html`, `site/style.css` | Hannover-Kartenanwendung und Bonner Kartenstylesheet erhalten. Die neuen Portalabschnitte und Kennzahlen für andere Städte passen nicht zum Hannover-Datenvertrag. |
+| `site/404.html`, `site/datenschutz.html`, `site/portal.css` | Hannover-Textseiten, Gestaltung und Projektkontakt erhalten. Die neue Kontaktadresse des Portalbetreibers wird nicht als Hannover-Betreiberkontakt übernommen. |
+| `.github/workflows/veroeffentlichen.yml` | Hannover-Prüfungen und Veröffentlichung des verifizierten Datenpakets erhalten. Die Portal-Kennzahlen und deren täglicher Netzabruf werden nicht in den Hannover-Build eingefügt. |
+| `README.md`, `TECHNIK.md` | Hannover-Anleitung und Technikbeschreibung erhalten; Abgrenzung der zusätzlichen Portalwerkzeuge nachgeführt. |
+
+### Weitere Portaländerungen übernehmen
+
+Den Portal-Remote einmalig anlegen und für jeden Abgleich einen Arbeitsbranch
+vom aktuellen Hannover-`main` verwenden:
+
+~~~bash
+git remote add upstream https://github.com/daimpad/ratsatlas.git
+git fetch origin main
+git fetch upstream main
+git switch -c pflege/portal-abgleich origin/main
+git merge --no-ff --no-commit upstream/main
+~~~
+
+Bei Konflikten beide Änderungen seit dem gemeinsamen Vorfahren prüfen und die
+Hannover-Anbindung gezielt erhalten. Änderungen an Portaldateien nicht pauschal
+in die gleichnamigen Dateien der Kartenanwendung übertragen. Anschließend die
+[Hannover-Prüfungen](../README.md#prüfen) ausführen, diesen Quellnachweis
+nachführen und den Merge committen. Ein Pull Request für diesen Abgleich muss
+mit **Merge-Commit** integriert werden, damit die Upstream-Commits Teil der
+Hannover-Historie bleiben. Die Gegenprobe lautet:
+
+~~~bash
+git merge-base --is-ancestor upstream/main HEAD
+git rev-list --count HEAD..upstream/main
+~~~
+
+Die erste Prüfung muss erfolgreich sein, die zweite `0` liefern. Künftige
+inhaltliche Konflikte bleiben bei getrennten Anwendungen möglich; der bereits
+abgeglichene Portalstand wird dabei nicht erneut als fehlend behandelt.
+
 ## Dateizuordnung
 
 | Bonner Quelle | Hannover-Datei | Übernahme und örtliche Anpassung |

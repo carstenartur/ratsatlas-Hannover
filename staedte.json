@@ -1,5 +1,5 @@
 {
-  "hinweis": "Städteliste der Startseite. scripts/kacheln.py schreibt daraus die Kacheln in site/index.html. status: \"online\" (große Kachel mit Knopf), \"im Aufbau\" (erreichbar, Datenbestand wächst noch: kleinere Kachel mit Bild, Chip „Bestand im Aufbau“ und Knopf) oder \"in Vorbereitung\" (kleinere Kachel ohne Link, Banderole „Im Aufbau“). bild: Pfad relativ zu site/ oder null. themen: optionale Liste {titel, url} mit Themenseiten der Instanz; themen_alle: Adresse der Übersicht aller Themen.",
+  "hinweis": "Städteliste der Startseite. scripts/kacheln.py schreibt daraus die Kacheln in site/index.html. status: \"online\" (große Kachel mit Knopf; mit kachel \"halb\" kleinere Kachel mit Bild und Knopf, ab Tablet je halbe Breite), \"im Aufbau\" (erreichbar, Datenbestand wächst noch: kleinere Kachel mit Bild, Chip „Bestand im Aufbau“ und Knopf) oder \"in Vorbereitung\" (kleinere Kachel ohne Link, Banderole „Im Aufbau“). bild: Pfad relativ zu site/ oder null. themen: optionale Liste {titel, url} mit Themenseiten der Instanz; themen_alle: Adresse der Übersicht aller Themen.",
   "staedte": [
     {
       "id": "bonn",
@@ -42,9 +42,33 @@
       "adresse": "koeln.ratsatlas.de",
       "beschreibung": "Vorlagen aus dem Ratsinformationssystem der Stadt Köln auf Karte und Zeitleiste",
       "quelle": "OParl-Schnittstelle der Stadt Köln",
-      "status": "im Aufbau",
+      "status": "online",
       "bild": "vorschau/koeln.jpg",
-      "repository": null
+      "repository": null,
+      "kachel": "halb",
+      "themen": [
+        {
+          "titel": "Verkehr und Mobilität",
+          "url": "https://koeln.ratsatlas.de/thema/verkehr-und-mobilitaet/"
+        },
+        {
+          "titel": "Bauen und Stadtentwicklung",
+          "url": "https://koeln.ratsatlas.de/thema/bauen-und-stadtentwicklung/"
+        },
+        {
+          "titel": "Schule und Bildung",
+          "url": "https://koeln.ratsatlas.de/thema/schule-und-bildung/"
+        },
+        {
+          "titel": "Umwelt, Grün und Klima",
+          "url": "https://koeln.ratsatlas.de/thema/umwelt-gruen-und-klima/"
+        },
+        {
+          "titel": "Kultur und Sport",
+          "url": "https://koeln.ratsatlas.de/thema/kultur-und-sport/"
+        }
+      ],
+      "themen_alle": "https://koeln.ratsatlas.de/thema/"
     },
     {
       "id": "wuppertal",
@@ -53,9 +77,33 @@
       "adresse": "wuppertal.ratsatlas.de",
       "beschreibung": "Vorlagen aus dem Ratsinformationssystem der Stadt Wuppertal auf Karte und Zeitleiste",
       "quelle": "OParl-Schnittstelle der Stadt Wuppertal",
-      "status": "im Aufbau",
+      "status": "online",
       "bild": "vorschau/wuppertal.jpg",
-      "repository": "https://github.com/daimpad/ratsatlas-wuppertal"
+      "repository": "https://github.com/daimpad/ratsatlas-wuppertal",
+      "kachel": "halb",
+      "themen": [
+        {
+          "titel": "Verkehr und Mobilität",
+          "url": "https://wuppertal.ratsatlas.de/thema/verkehr-und-mobilitaet/"
+        },
+        {
+          "titel": "Bauen und Stadtentwicklung",
+          "url": "https://wuppertal.ratsatlas.de/thema/bauen-und-stadtentwicklung/"
+        },
+        {
+          "titel": "Schule und Bildung",
+          "url": "https://wuppertal.ratsatlas.de/thema/schule-und-bildung/"
+        },
+        {
+          "titel": "Umwelt, Grün und Klima",
+          "url": "https://wuppertal.ratsatlas.de/thema/umwelt-gruen-und-klima/"
+        },
+        {
+          "titel": "Kultur und Sport",
+          "url": "https://wuppertal.ratsatlas.de/thema/kultur-und-sport/"
+        }
+      ],
+      "themen_alle": "https://wuppertal.ratsatlas.de/thema/"
     }
   ]
 }
