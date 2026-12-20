@@ -248,3 +248,7 @@ Atlas-Kennung und stabile lokale IDs verwenden. Das [synthetische Beispiel](test
 zeigt die Belege je Ereignis. Die Detailansicht trennt Beschluss, Umsetzung
 und Messwerte. Fehlende Belege bleiben offen. Nur gleichartige Messungen
 vor und nach dem Umsetzungstag sind vergleichbar.
+
+Pilot ist die [Schulwegsicherheit Guerickestraße](https://e-government.hannover-stadt.de/lhhsimwebre.nsf/DS/15-2061-2026).
+Die Abstimmung vom 12. November 2026 belegt beide Aufträge. Zum Vollzug
+wird erst bei einem eigenen Nachweis eine Aussage getroffen.
