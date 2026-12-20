@@ -3,6 +3,7 @@
  * daimpad/ratsatlas-bonn@f8850008e81825ae79be49ca7f3441b928a1858b (MIT).
  * The verified AtlasData store, qualified identifiers and original geometries
  * remain the data authority. No Bonn-only datasets or legal rules are used. */
+import {measures, history as measureHistory} from './measures.js';
 import {AtlasData} from './data.js?v=kartenorte-20261121-5';
 import {LEVELS, readState, writeState} from './view-state.js?v=kartenorte-20261121-5';
 import {createBonnPanels} from './bonn-panels.js?v=kartenorte-20261121-5';
@@ -495,6 +496,15 @@ async function renderRecord() {
     }
     if (record.level === 'state' && record.sourceId) facts.append(node('dt','Originalkennung'),node('dd',record.sourceId));
     body.append(facts);
+    for (const item of measureHistory(measures.get(record.id) || [])) {
+      const panel = section(body,item.title);
+      panel.append(node('p',item.status));
+      for (const event of item.events) {
+        panel.append(node('p',null));
+        panel.lastChild.append(link(date(event.date) + ' · ' + event.label,event.source,'link-btn'));
+      }
+      panel.append(node('p',item.outcome,'hint'));
+    }
     const source = section(body,'Quelle');
     const links = node('div',null,'links');
     append(links,link(record.url === record.originalPdfUrl ? 'Amtliches Original (PDF) ↗' : 'Amtliches Original öffnen ↗',record.url,'btn btn-primary'),record.originalPdfUrl !== record.url && link('Original-PDF ↗',record.originalPdfUrl,'btn btn-secondary'),button('Vorgang teilen',showShare,'btn btn-soft'));
