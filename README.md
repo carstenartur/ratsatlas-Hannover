@@ -239,3 +239,12 @@ wird damit nicht behauptet. Hinweise zur Technik oder zu falschen Zuordnungen
 können im [Projekt](https://github.com/carstenartur/ratsatlas-Hannover)
 eingebracht werden. Die [Datenschutzhinweise](site/datenschutz.html) beschreiben
 Hosting, Kartenabrufe und teilbare Rechercheadressen.
+
+### Maßnahmen und Wirkung
+
+Für geprüfte Vorgänge in [measures.js](site/measures.js) mit
+`measures.set(vorgangskennung, [massnahmeA, massnahmeB])` die vollständige
+Atlas-Kennung und stabile lokale IDs verwenden. Das [synthetische Beispiel](tests/measures.test.mjs)
+zeigt die Belege je Ereignis. Die Detailansicht trennt Beschluss, Umsetzung
+und Messwerte. Fehlende Belege bleiben offen. Nur gleichartige Messungen
+vor und nach dem Umsetzungstag sind vergleichbar.
